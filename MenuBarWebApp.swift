@@ -462,8 +462,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showContextMenu(button: NSStatusBarButton) {
         let menu = NSMenu()
 
-        let anyVisible = tabs.contains { $0.window.isVisible }
-        let toggleTitle = (anyVisible && NSApp.isActive) ? "隐藏 \(appTitle)" : "显示 \(appTitle)"
+        let anyVisible = tabs.contains { $0.window.isVisible && !$0.window.isMiniaturized }
+        let toggleTitle = anyVisible ? "隐藏 \(appTitle)" : "显示 \(appTitle)"
         let toggleItem = NSMenuItem(title: toggleTitle, action: #selector(toggleAllWindowsAction), keyEquivalent: "")
         toggleItem.target = self
         menu.addItem(toggleItem)
@@ -517,8 +517,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func toggleAllWindows() {
-        let anyVisible = tabs.contains { $0.window.isVisible }
-        if anyVisible && NSApp.isActive {
+        let anyVisible = tabs.contains { $0.window.isVisible && !$0.window.isMiniaturized }
+        if anyVisible {
             for tab in tabs {
                 tab.window.orderOut(nil)
             }
